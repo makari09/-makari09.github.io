@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makari Gamal — CX & Business Analyst Consultant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Syne:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    : root {
+      --bg: #f9f7f4;
+      --surface: #f2efe9;
+      --card: #ffffff;
+      --ink: #1a1714;
+      --mid: #4a4540;
+      --muted: #9a948c;
+      --accent: #1d4ed8;
+      --accent2: #0ea5e9;
+      --border: #e0dbd3;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Syne', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.3rem 5rem;
+      background: rgba(249,247,244,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      animation: slideDown 0.8s ease both;
+    }
+    .nav-logo { font-family: var(--serif); font-size: 1.1rem; letter-spacing: 0.02em; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 0.5rem 1.4rem;
+      background: var(--accent);
+      color: #fff !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #1e40af !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5rem 5rem;
+      gap: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(29,78,216,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-left { animation: fadeUp 1s 0.2s ease both; }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      line-height: 1.05;
+      font-weight: 600;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 0.97rem;
+      color: var(--mid);
+      max-width: 460px;
+      line-height: 1.85;
+      margin-bottom: 2.8rem;
+    }
+    .hero-sub strong { color: var(--ink); font-weight: 500; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-solid {
+      padding: 0.85rem 2rem;
+      background: var(--accent); color: #fff;
+      text-decoration: none; font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-solid:hover { background: #1e40af; transform: translateY(-2px); }
+    .btn-outline {
+      padding: 0.85rem 2rem;
+      border: 1px solid var(--border); color: var(--mid);
+      text-decoration: none; font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-right { animation: fadeUp 1s 0.45s ease both; }
+    .services-preview { display: flex; flex-direction: column; gap: 1rem; }
+    .service-pill {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 1.2rem 1.6rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .service-pill:hover {
+      border-color: var(--accent);
+      transform: translateX(6px);
+      box-shadow: -4px 0 0 var(--accent);
+    }
+    .sp-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .sp-title { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+    .sp-desc { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+
+    /* SECTIONS */
+    section { padding: 7rem 5rem; }
+    .sec-label {
+      font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.7rem; font-weight: 500;
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 600; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .sec-subtitle { font-size: 0.95rem; color: var(--muted); max-width: 560px; margin-bottom: 3.5rem; }
+    hr.sec-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 3.5rem; }
+
+    /* VALUE */
+    .value { background: var(--ink); color: #f9f7f4; }
+    .value .sec-label { color: #7ca9f0; }
+    .value .sec-title { color: #f9f7f4; }
+    .value-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #2a2520; }
+    .value-item {
+      background: #1a1714; padding: 2.2rem 1.8rem; transition: background 0.2s;
+    }
+    .value-item:hover { background: #222; }
+    .value-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+    .value-title { font-size: 0.88rem; font-weight: 500; color: #f9f7f4; margin-bottom: 0.5rem; }
+    .value-desc { font-size: 0.8rem; color: #7a746c; line-height: 1.6; }
+
+    /* ABOUT */
+    .about { background: var(--bg); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6rem; align-items: start; }
+    .about-text p { color: var(--mid); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.8; }
+    .about-text p strong { color: var(--ink); font-weight: 500; }
+    .about-quote {
+      margin-top: 2rem; padding: 1.4rem 1.8rem;
+      border-left: 3px solid var(--accent);
+      background: rgba(29,78,216,0.04);
+      font-family: var(--serif); font-style: italic;
+      font-size: 1.1rem; color: var(--ink); line-height: 1.6;
+    }
+    .skills-wrap { display: flex; flex-direction: column; gap: 1.3rem; }
+    .skill-row {}
+    .skill-head { display: flex; justify-content: space-between; margin-bottom: 0.45rem; }
+    .skill-name { font-size: 0.73rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+    .skill-pct { font-size: 0.73rem; color: var(--accent); }
+    .skill-bar { height: 2px; background: var(--border); }
+    .skill-fill {
+      height: 100%; width: 0;
+      background: linear-gradient(to right, var(--accent), var(--accent2));
+      transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    /* EXPERIENCE */
+    .experience { background: var(--surface); }
+    .timeline { display: flex; flex-direction: column; }
+    .tl-item {
+      display: grid; grid-template-columns: 190px 1px 1fr;
+      gap: 0 2.5rem; padding-bottom: 3rem;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-left { text-align: right; padding-top: 0.1rem; }
+    .tl-period { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .tl-co { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .tl-spine { display: flex; flex-direction: column; align-items: center; }
+    .tl-dot { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); flex-shrink: 0; margin-top: 0.2rem; }
+    .tl-line { flex: 1; width: 1px; background: var(--border); margin-top: 4px; }
+    .tl-item:last-child .tl-line { display: none; }
+    .tl-right {}
+    .tl-role { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .tl-desc { font-size: 0.86rem; color: var(--mid); line-height: 1.7; margin-bottom: 0.9rem; }
+    .tl-desc ul { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+    .tl-desc li::before { content: '→ '; color: var(--accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.63rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.22rem 0.65rem; border: 1px solid var(--border); color: var(--muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* PROJECTS */
+    .projects { background: var(--bg); }
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .proj-card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 2rem;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .proj-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+      border-color: var(--accent);
+    }
+    .proj-num {
+      font-family: var(--serif); font-size: 2.5rem; font-style: italic;
+      color: var(--border); line-height: 1; margin-bottom: 0.8rem;
+    }
+    .proj-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .proj-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+    .proj-link {
+      font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .proj-link:hover { gap: 0.7rem; }
+
+    /* YOUTUBE */
+    .youtube { background: var(--surface); }
+    .yt-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .yt-card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 2.4rem; position: relative; overflow: hidden;
+    }
+    .yt-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: linear-gradient(to right, #ff0000, #ff4444);
+    }
+    .yt-logo { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.4rem; }
+    .yt-logo-icon {
+      width: 44px; height: 44px; background: #ff0000;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: #fff;
+    }
+    .yt-logo-text { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; }
+    .yt-handle { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); }
+    .yt-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.7; margin-bottom: 1.6rem; }
+    .yt-topics { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; }
+    .yt-topic {
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      background: rgba(255,0,0,0.06); border: 1px solid rgba(255,0,0,0.15); color: #cc0000;
+    }
+    .yt-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.75rem 1.6rem; background: #ff0000; color: #fff;
+      text-decoration: none; font-size: 0.75rem;
+      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+      transition: background 0.2s;
+    }
+    .yt-btn:hover { background: #cc0000; }
+
+    /* CERTS */
+    .certs { background: var(--bg); }
+    .cert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .cert-card {
+      padding: 1.4rem 1.6rem; border: 1px solid var(--border); background: var(--card);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .cert-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .cert-issuer { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+    .cert-name { font-size: 0.84rem; color: var(--ink); line-height: 1.4; }
+
+    /* CONTACT */
+    .contact { background: var(--ink); color: #f9f7f4; text-align: center; }
+    .contact .sec-label { color: #7ca9f0; }
+    .contact-headline {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      font-weight: 600; line-height: 1.1; margin-bottom: 1rem;
+    }
+    .contact-headline em { font-style: italic; color: #7ca9f0; }
+    .contact-sub { font-size: 0.92rem; color: #7a746c; margin-bottom: 3rem; }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 1px; background: #2a2520;
+      max-width: 900px; margin: 0 auto 3.5rem;
+    }
+    .contact-item {
+      background: #1a1714; padding: 1.6rem 1.2rem;
+      text-decoration: none; transition: background 0.2s; display: block;
+    }
+    .contact-item:hover { background: #222; }
+    .ci-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .ci-label { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: #7a746c; }
+    .ci-value { font-size: 0.78rem; color: #f9f7f4; margin-top: 0.2rem; }
+    .footer-note { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #4a4540; margin-top: 2.5rem; }
+
+    /* ANIMATIONS */
+    @keyframes slideDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity:0; transform:translateY(22px); transition: opacity 0.85s ease, transform 0.85s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      nav { padding: 1.2rem 2.5rem; }
+      .hero { grid-template-columns:1fr; padding:8rem 2.5rem 5rem; }
+      section { padding: 5rem 2.5rem; }
+      .about-grid { grid-template-columns:1fr; gap:3.5rem; }
+      .value-grid { grid-template-columns:1fr 1fr; }
+      .proj-grid { grid-template-columns:1fr 1fr; }
+      .cert-grid { grid-template-columns:1fr 1fr; }
+      .yt-inner { grid-template-columns:1fr; gap:3rem; }
+      .contact-grid { grid-template-columns:repeat(3,1fr); }
+    }
+    @media(max-width:700px){
+      .nav-links { display:none; }
+      section { padding: 4rem 1.5rem; }
+      .proj-grid, .value-grid, .cert-grid { grid-template-columns:1fr; }
+      .tl-item { grid-template-columns:1fr; }
+      .tl-left { text-align:left; margin-bottom:0.4rem; }
+      .tl-spine { display:none; }
+      .contact-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Makari <span>Gamal</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certs</a>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <h1 class="hero-title">CX & Business<br>Analyst <em>Consultant</em><br>for SMEs</h1>
+    <p class="hero-sub">
+      I help <strong>small and medium businesses</strong> grow smarter — by improving customer experience,
+      optimizing pricing, analyzing reviews, and turning data into <strong>better products and stronger offers</strong>.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-solid">Get In Touch →</a>
+      <a href="#projects" class="btn-outline">View Projects</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="services-preview">
+      <div class="service-pill">
+        <div class="sp-icon">🎯</div>
+        <div class="sp-text">
+          <div class="sp-title">Customer Experience Audit</div>
+          <div class="sp-desc">Map your CX journey, identify leaks, fix retention</div>
+        </div>
+      </div>
+      <div class="service-pill">
+        <div class="sp-icon">💰</div>
+        <div class="sp-text">
+          <div class="sp-title">Pricing & Profit Analysis</div>
+          <div class="sp-desc">Data-backed pricing strategy to maximize margins</div>
+        </div>
+      </div>
+      <div class="service-pill">
+        <div class="sp-icon">⭐</div>
+        <div class="sp-text">
+          <div class="sp-title">Review & Sentiment Analysis</div>
+          <div class="sp-desc">Turn customer feedback into product improvements</div>
+        </div>
+      </div>
+      <div class="service-pill">
+        <div class="sp-icon">📊</div>
+        <div class="sp-text">
+          <div class="sp-title">Reporting & KPI Dashboards</div>
+          <div class="sp-desc">Power BI dashboards that drive decisions, not confusion</div>
+        </div>
+      </div>
+      <div class="service-pill">
+        <div class="sp-icon">🚀</div>
+        <div class="sp-text">
+          <div class="sp-title">Product Feature Roadmap</div>
+          <div class="sp-desc">Use data to prioritize what to build next</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="value" id="value">
+  <div class="sec-label reveal">What I Do</div>
+  <h2 class="sec-title reveal">How I help SMEs grow</h2>
+  <p class="sec-subtitle reveal" style="color:#9a948c; margin-bottom:2.5rem;">Most small businesses are sitting on gold they can't see. I use data and CX strategy to help you find it.</p>
+  <div class="value-grid reveal">
+    <div class="value-item">
+      <div class="value-icon">🔍</div>
+      <div class="value-title">CX Diagnosis</div>
+      <div class="value-desc">Audit your full customer journey and identify exactly where you're losing customers and money.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">📈</div>
+      <div class="value-title">Profit & Pricing</div>
+      <div class="value-desc">Analyze your pricing structure and competitor positioning to build a strategy that grows profit without killing demand.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">💬</div>
+      <div class="value-title">Review Intelligence</div>
+      <div class="value-desc">Mine reviews and support tickets to surface patterns — and turn complaints into a product improvement roadmap.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">🛠️</div>
+      <div class="value-title">Offer & Product Design</div>
+      <div class="value-desc">Use real customer behavior data to design better offers and product features that match what your audience pays for.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="sec-label reveal">About Me</div>
+      <h2 class="sec-title reveal">I bridge data and<br>customer reality</h2>
+      <div class="about-text reveal">
+        <p>I'm <strong>Makari Gamal</strong>, a CX and business analyst based in Cairo with <strong>3+ years of hands-on experience</strong> inside contact centers, QA teams, and operational management. I've spent years on the front lines of customer experience — now I bring that insight to small and medium businesses as a consultant.</p>
+        <p>My academic background in <strong>Philosophy at Cairo University</strong> gives me a structured, first-principles approach to business problems. My <strong>Diploma in Data Analysis with AI</strong> and tools like Power BI, Python, Tableau, and SQL give me the technical edge to back that thinking with numbers.</p>
+        <p>At Vodafone Egypt I ranked <strong>#1 in NPA performance</strong> as Acting Team Leader. At TTEC I analyzed KPI trends, coached teams, and built action plans. At Psyliq I built Power BI dashboards from scratch. I've seen how businesses succeed — and exactly where they fail.</p>
+        <div class="about-quote">"Most SMEs don't have a product problem. They have a data-blindness problem. I help fix that."</div>
+      </div>
+    </div>
+    <div class="skills-wrap reveal">
+      <div class="skill-row">
+        <div class="skill-head"><span class="skill-name">Power BI & Tableau</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.92"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="skill-name">CX Strategy & Operations</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.95"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="skill-name">Business & Pricing Analysis</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.85"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="skill-name">Excel & Data Modelling</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.90"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="skill-name">Python & SQL</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.75"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="skill-name">KPI Reporting & Coaching</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.90"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="skill-name">Machine Learning (Pycaret)</span><span class="skill-pct">65%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.65"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="sec-label reveal">Experience</div>
+  <h2 class="sec-title reveal">Career History</h2>
+  <hr class="sec-divider" />
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-period">Oct 2024 — Present</div>
+        <div class="tl-co">TTEC Egypt</div>
+      </div>
+      <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-role">Subject Matter Expert (SME)</div>
+        <div class="tl-desc"><ul>
+          <li>KPI monitoring, trend analysis, and action plan development for team leaders</li>
+          <li>On-floor coaching, escalation resolution, and QA coordination</li>
+          <li>New hire training and early quality risk identification</li>
+        </ul></div>
+        <div class="tags"><span class="tag">KPI Analysis</span><span class="tag">Coaching</span><span class="tag">QA</span><span class="tag">Zendesk</span><span class="tag">Five9</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-period">Mar — Apr 2024</div>
+        <div class="tl-co">Psyliq, India (Remote)</div>
+      </div>
+      <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-role">Power BI Intern</div>
+        <div class="tl-desc"><ul>
+          <li>Built interactive dashboards and operational data reports from scratch</li>
+        </ul></div>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Dashboards</span><span class="tag">Data Reports</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-period">Jun — Aug 2024</div>
+        <div class="tl-co">Career Community</div>
+      </div>
+      <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-role">HR Recruiter (Freelance)</div>
+        <div class="tl-desc"><ul>
+          <li>Full-cycle sourcing, screening, and candidate placement</li>
+        </ul></div>
+        <div class="tags"><span class="tag">Talent Sourcing</span><span class="tag">Screening</span><span class="tag">Placement</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-period">Aug — Oct 2024</div>
+        <div class="tl-co">Sutherland Egypt</div>
+      </div>
+      <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-role">Customer Service Representative</div>
+        <div class="tl-desc"><ul>
+          <li>Multi-channel support and quality improvement participation</li>
+        </ul></div>
+        <div class="tags"><span class="tag">Multi-channel CX</span><span class="tag">Quality Improvement</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-period">Mar 2022 — May 2023</div>
+        <div class="tl-co">Vodafone Egypt</div>
+      </div>
+      <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-role">Customer Service Specialist · Acting Team Leader</div>
+        <div class="tl-desc"><ul>
+          <li>Acting Team Leader for 3 consecutive quarters — coaching, floor support, reporting</li>
+          <li><strong style="color:var(--accent)">#1 ranked in NPA performance</strong> across the team</li>
+          <li>Managed escalations and drove measurable performance improvements</li>
+        </ul></div>
+        <div class="tags"><span class="tag">Team Leadership</span><span class="tag">#1 NPA</span><span class="tag">Reporting</span><span class="tag">Escalations</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="sec-label reveal">Projects</div>
+  <h2 class="sec-title reveal">Work & Analysis Projects</h2>
+  <p class="sec-subtitle reveal">Real datasets, real insights — the kind of work I bring to every client engagement.</p>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-num">01</div>
+      <div class="proj-title">Power BI Jobs Market Report</div>
+      <div class="proj-desc">Analyzed U.S. tech job postings to map skill demand, salary ranges, and regional trends for data analyst roles.</div>
+      <a href="https://github.com/makari09" target="_blank" class="proj-link">GitHub →</a>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">02</div>
+      <div class="proj-title">Super Sales Analysis</div>
+      <div class="proj-desc">Full sales dataset analysis — cleaning, segmentation, and visual storytelling to identify top-performing products and customer segments.</div>
+      <a href="https://github.com/makari09/supersales" target="_blank" class="proj-link">GitHub →</a>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">03</div>
+      <div class="proj-title">ML Model Builder (Pycaret)</div>
+      <div class="proj-desc">Automated ML tool — upload any dataset, run preprocessing, and get the best-fit model selected for you with a single workflow.</div>
+      <a href="https://github.com/makari09/build-pycaret" target="_blank" class="proj-link">GitHub →</a>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">04</div>
+      <div class="proj-title">ML Model Comparison Pipeline</div>
+      <div class="proj-desc">Preprocessing, cleaning, and benchmarking multiple ML algorithms to find the best-fit model for structured business data.</div>
+      <a href="https://github.com/makari09/ML-" target="_blank" class="proj-link">GitHub →</a>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">05</div>
+      <div class="proj-title">Data Analysis Workshops</div>
+      <div class="proj-desc">Volunteer instructor at MSP'23, teaching practical data analysis skills. Organized AI Catalyst events and Cairo Book Fair workshops.</div>
+      <a href="#contact" class="proj-link">Get in Touch →</a>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">06</div>
+      <div class="proj-title">SME CX Consulting (Ongoing)</div>
+      <div class="proj-desc">Working with small businesses on CX audits, pricing analysis, and review intelligence. Reach out to discuss your business.</div>
+      <a href="#contact" class="proj-link">Let's Talk →</a>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+<section class="youtube" id="youtube">
+  <div class="yt-inner">
+    <div class="yt-text">
+      <div class="sec-label reveal">Content</div>
+      <h2 class="sec-title reveal">Business & Data<br>on YouTube</h2>
+      <p class="sec-subtitle reveal" style="margin-bottom:0;">I share insights on data analysis, business strategy, and CX — making complex topics accessible for Arab entrepreneurs and professionals.</p>
+    </div>
+    <div class="yt-card reveal">
+      <div class="yt-logo">
+        <div class="yt-logo-icon">▶</div>
+        <div>
+          <div class="yt-logo-text">Makari Gamal</div>
+          <div class="yt-handle">@makari_gmal</div>
+        </div>
+      </div>
+      <div class="yt-desc">
+        Videos on data analysis, CX strategy, business thinking, film reviews, and football — a channel that blends analytical depth with everyday storytelling.
+      </div>
+      <div class="yt-topics">
+        <span class="yt-topic">Data Analysis</span>
+        <span class="yt-topic">CX Strategy</span>
+        <span class="yt-topic">Business</span>
+        <span class="yt-topic">Film Reviews</span>
+        <span class="yt-topic">Football</span>
+      </div>
+      <a href="https://www.youtube.com/@makari_gmal" target="_blank" class="yt-btn">▶ Visit Channel</a>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section class="certs" id="certifications">
+  <div class="sec-label reveal">Credentials</div>
+  <h2 class="sec-title reveal">Certifications & Training</h2>
+  <hr class="sec-divider" />
+  <div class="cert-grid">
+    <div class="cert-card reveal"><div class="cert-issuer">Google</div><div class="cert-name">Google Data Analytics Certificate</div></div>
+    <div class="cert-card reveal"><div class="cert-issuer">McKinsey</div><div class="cert-name">McKinsey Forward Program</div></div>
+    <div class="cert-card reveal"><div class="cert-issuer">Digital Egypt Builders</div><div class="cert-name">Power BI Engineer — Excellent</div></div>
+    <div class="cert-card reveal"><div class="cert-issuer">Almentor</div><div class="cert-name">Core Coaching Skills for Leaders</div></div>
+    <div class="cert-card reveal"><div class="cert-issuer">ALX Africa</div><div class="cert-name">AI Career Essentials</div></div>
+    <div class="cert-card reveal"><div class="cert-issuer">Electric Pi</div><div class="cert-name">Machine Learning & AI</div></div>
+    <div class="cert-card reveal"><div class="cert-issuer">EYouth</div><div class="cert-name">Balance Business Model & Business Development</div></div>
+    <div class="cert-card reveal"><div class="cert-issuer">NTI / Other</div><div class="cert-name">Mini MBA in Entrepreneurship · Career Development</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="sec-label reveal">Contact</div>
+  <h2 class="contact-headline reveal">Ready to grow your<br>business <em>with data?</em></h2>
+  <p class="contact-sub reveal">I work with SMEs on consulting projects, retainers, and one-off audits. Let's talk about your business.</p>
+  <div class="contact-grid reveal">
+    <a href="mailto:Makarigamal&#64;gmail.com" class="contact-item">
+      <div class="ci-icon">✉</div>
+      <div class="ci-label">Email</div>
+      <div class="ci-value">Makarigamal&#64;gmail.com</div>
+    </a>
+    <a href="https://www.linkedin.com/in/makarigamal/" target="_blank" class="contact-item">
+      <div class="ci-icon">in</div>
+      <div class="ci-label">LinkedIn</div>
+      <div class="ci-value">makarigamal</div>
+    </a>
+    <a href="https://github.com/makari09" target="_blank" class="contact-item">
+      <div class="ci-icon">⌥</div>
+      <div class="ci-label">GitHub</div>
+      <div class="ci-value">makari09</div>
+    </a>
+    <a href="https://upwork.com/freelancers/~01e6de986c1748f257" target="_blank" class="contact-item">
+      <div class="ci-icon">↗</div>
+      <div class="ci-label">Upwork</div>
+      <div class="ci-value">Hire on Upwork</div>
+    </a>
+    <a href="https://www.youtube.com/@makari_gmal" target="_blank" class="contact-item">
+      <div class="ci-icon">▶</div>
+      <div class="ci-label">YouTube</div>
+      <div class="ci-value">@makari_gmal</div>
+    </a>
+  </div>
+  <div class="footer-note reveal">&#169; 2025 Makari Gamal · Cairo, Egypt · Arabic · English · German (Learning)</div>
+</section>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Skill bars
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach((f, i) => {
+          const w = parseFloat(f.dataset.w) * 100;
+          setTimeout(() => { f.style.width = w + '%'; }, i * 160 + 300);
+        });
+        skillObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skills-wrap').forEach(el => skillObs.observe(el));
+</script>
+</body>
+</html>
